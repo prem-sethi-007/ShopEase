@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product — ShopEase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <i class="fas fa-bolt"></i> ShopEase
+        </a>
+
+        <div class="nav-right">
+          <a href="index.html" class="back-shop-link">
+            <i class="fas fa-arrow-left"></i> <span>Continue Shopping</span>
+          </a>
+          <a href="cart.html" class="cart-btn" aria-label="View cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PRODUCT DETAIL MAIN CONTENT -->
+    <main class="product-detail-page container">
+
+      <!-- Breadcrumb (populated by product.js once data is in) -->
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <span class="current">Loading...</span>
+      </nav>
+
+      <!-- Skeleton placeholder (shown while fetching) -->
+      <div id="detailSkeleton"></div>
+
+      <!-- Real detail content (built by product.js) -->
+      <div id="detailContainer"></div>
+
+      <!-- Error State -->
+      <div class="error-state" id="detailError">
+        <i class="fas fa-triangle-exclamation"></i>
+        <h3>Product not found</h3>
+        <p>We couldn't load this product. It may have been removed.</p>
+        <a href="index.html" class="retry-btn">
+          <i class="fas fa-arrow-left"></i> Back to Shop
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i>
+      <span id="toastMsg">Item added to cart!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2025 <strong>ShopEase</strong> — Built by Prem Sethi &nbsp;|&nbsp;
+        <a href="https://github.com/prem-sethi-007" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </p>
+    </footer>
+
+    <!-- utils.js must load before product.js -->
+    <script src="js/utils.js"></script>
+    <script src="js/product.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

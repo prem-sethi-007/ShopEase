@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Cart — ShopEase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR (same as index.html, no search bar on cart page) -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <i class="fas fa-bolt"></i> ShopEase
+        </a>
+
+        <div class="nav-right">
+          <!-- Back to shop link -->
+          <a href="index.html" class="back-shop-link">
+            <i class="fas fa-arrow-left"></i> <span>Continue Shopping</span>
+          </a>
+          <a href="cart.html" class="cart-btn" aria-label="View cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- CART PAGE MAIN CONTENT -->
+    <main class="cart-page container">
+
+      <h1 class="page-title">
+        <i class="fas fa-shopping-bag"></i> Your Cart
+      </h1>
+
+      <!-- EMPTY CART STATE -->
+      <div class="empty-cart" id="emptyCart">
+        <div class="empty-cart-icon">
+          <i class="fas fa-cart-shopping"></i>
+        </div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything yet.</p>
+        <a href="index.html" class="hero-cta">
+          <i class="fas fa-store"></i> Start Shopping
+        </a>
+      </div>
+
+      <!-- CART CONTENT -->
+      <div class="cart-layout" id="cartLayout">
+
+        <!-- LEFT: Cart Items List -->
+        <div class="cart-items-panel">
+          <div class="cart-panel-header">
+            <h2>Items</h2>
+            <button class="clear-cart-btn" id="clearCartBtn">
+              <i class="fas fa-trash"></i> Clear All
+            </button>
+          </div>
+
+          <!-- Individual cart items are injected here by cart.js -->
+          <div id="cartItemsList"></div>
+        </div>
+
+        <!-- RIGHT: Order Summary Panel -->
+        <aside class="order-summary">
+          <h2>Order Summary</h2>
+
+          <div class="summary-row">
+            <span>Subtotal (<span id="itemCount">0</span> items)</span>
+            <span id="subtotal">$0.00</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="shippingCost" class="free-tag">FREE</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Tax (8%)</span>
+            <span id="taxAmount">$0.00</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="totalAmount">$0.00</span>
+          </div>
+
+          <!-- Free shipping progress bar -->
+          <div class="shipping-progress" id="shippingProgress">
+            <p id="shippingMsg"></p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <button class="checkout-btn" id="checkoutBtn">
+            <i class="fas fa-lock"></i> Proceed to Checkout
+          </button>
+
+          <!-- Security badges -->
+          <div class="security-badges">
+            <span><i class="fas fa-shield-halved"></i> Secure</span>
+            <span><i class="fas fa-truck"></i> Fast Delivery</span>
+            <span><i class="fas fa-rotate-left"></i> Easy Returns</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- CHECKOUT SUCCESS MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="checkoutModal">
+        <div class="modal-icon">
+          <i class="fas fa-circle-check"></i>
+        </div>
+        <h2>Order Placed! 🎉</h2>
+        <p>
+          Thank you for your purchase. Your order is being processed and will
+          be delivered soon.
+        </p>
+        <p class="order-id">Order ID: <strong id="orderId"></strong></p>
+        <button class="modal-close-btn" id="modalCloseBtn">
+          <i class="fas fa-store"></i> Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+      <i class="fas fa-trash-can"></i>
+      <span id="toastMsg">Item removed from cart!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2025 <strong>ShopEase</strong> — Built by Prem Sethi &nbsp;|&nbsp;
+        <a href="https://github.com/prem-sethi-007" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </p>
+    </footer>
+
+    <!-- utils.js must load before cart.js -->
+    <script src="js/utils.js"></script>
+    <script src="js/cart.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

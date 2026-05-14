@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopEase — Modern Shopping</title>
+
+    <!-- Google Fonts: Outfit (headings) + DM Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- =============================================
+         NAVBAR
+    ============================================= -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+
+        <!-- Brand Logo -->
+        <a href="index.html" class="nav-logo">
+          <i class="fas fa-bolt"></i> ShopEase
+        </a>
+
+        <!-- Search Bar (center) -->
+        <div class="search-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search products..."
+            autocomplete="off"
+          />
+          <button class="search-clear" id="searchClear" aria-label="Clear search">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <!-- Right: Cart + Hamburger -->
+        <div class="nav-right">
+          <a href="cart.html" class="cart-btn" aria-label="View cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile search (shown when hamburger is open) -->
+      <div class="mobile-search" id="mobileSearch">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          id="mobileSearchInput"
+          placeholder="Search products..."
+          autocomplete="off"
+        />
+      </div>
+    </nav>
+
+    <!-- =============================================
+         HERO SECTION
+    ============================================= -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-tag">✦ New Arrivals Every Week</p>
+        <h1 class="hero-title">
+          Shop Smarter,<br /><span class="accent">Live Better.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Explore thousands of products handpicked for quality and style.
+        </p>
+        <a href="#products" class="hero-cta">
+          Browse Products <i class="fas fa-arrow-down"></i>
+        </a>
+      </div>
+      <div class="hero-blob blob-1"></div>
+      <div class="hero-blob blob-2"></div>
+    </section>
+
+    <!-- =============================================
+         CATEGORY FILTER BAR
+    ============================================= -->
+    <section class="filter-section" id="products">
+      <div class="container">
+        <div class="filter-header">
+          <h2 class="section-title">All Products</h2>
+          <span class="product-count" id="productCount">0 products</span>
+        </div>
+
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter by category">
+          <button class="filter-btn active" data-category="all">All</button>
+          <!-- Other buttons added dynamically in products.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         PRODUCT GRID
+    ============================================= -->
+    <main class="container">
+
+      <!-- Skeleton Loading Grid (visible while fetching) -->
+      <div class="skeleton-grid" id="skeletonGrid"></div>
+
+      <!-- Error State (hidden by default) -->
+      <div class="error-state" id="errorState">
+        <i class="fas fa-wifi-slash"></i>
+        <h3>Oops! Something went wrong.</h3>
+        <p>We couldn't load products. Please check your connection and try again.</p>
+        <button class="retry-btn" id="retryBtn">
+          <i class="fas fa-rotate-right"></i> Retry
+        </button>
+      </div>
+
+      <!-- No Results -->
+      <div class="no-results" id="noResults">
+        <i class="fas fa-box-open"></i>
+        <h3>No products found</h3>
+        <p>Try a different search term or category.</p>
+      </div>
+
+      <!-- Product Grid — cards injected here by JS -->
+      <div class="product-grid" id="productGrid"></div>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i>
+      <span id="toastMsg">Item added to cart!</span>
+    </div>
+
+    <!-- Back to Top button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2025 <strong>ShopEase</strong> — Built by Prem Sethi &nbsp;|&nbsp;
+        <a href="https://github.com/prem-sethi-007" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </p>
+    </footer>
+
+    <!-- JS Files: utils first (shared helpers), then products (page logic) -->
+    <script src="js/utils.js"></script>
+    <script src="js/products.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
